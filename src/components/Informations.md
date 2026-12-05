@@ -39,11 +39,11 @@ projets:
 competences:
   programmation:
     - categorie: "Avancé"
-      langages: ["C", "HTML/CSS", "SQL"]
+      langages: ["C", "HTML/CSS", "Javascript"]
     - categorie: "Intermédiaire"
-      langages: ["JavaScript", "Python", "PHP"]
+      langages: ["SQL", "Java", "PHP"]
     - categorie: "Débutant"
-      langages: ["Java", "Astro", "Bootstrap"]
+      langages: ["Python", "Astro", "Bootstrap"]
 
 contact:
   numero: "+33 6 71 98 52 33"
@@ -55,7 +55,7 @@ contact:
 
 langues:
   - langue: "Français"
-    infos: ["Langue maternelle","Projet Voltaire"]
+    infos: ["Projet Voltaire"]
   - langue: "Anglais"
     infos: ["Niveau B2","Certification Cambridge"]
 

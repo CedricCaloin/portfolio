@@ -1,0 +1,142 @@
+---
+import "../layouts/Layout.astro"
+import Base from "../layouts/Layout.astro"
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+
+const pageTitle = "CV - Cédric Caloin"
+
+import {frontmatter} from "../components/Informations.md"
+
+const {parcours, sousTitre, experiences, competences, contact ,qualites, loisirs, langues} = frontmatter;
+const etoiles: Record<string, string> = {
+  "Avancé": "★★★",
+  "Intermédiaire": "★★",
+  "Débutant": "★"
+};
+---
+
+<Base pageTitle={pageTitle}>
+
+  <div class="d-print-none my-4 text-center">
+  <button onclick="window.print();" class="btn color-bggreen color-txtwhite">
+    Télécharger / Imprimer en PDF</button>
+  </div>
+
+  <div class="page-a4 position-relative">
+
+    <main class="position-relative mt-1">
+
+      <div class="row row-cols-3 p-0">
+			  <div class="col-4 p-5">
+
+          <div class="text-center">
+            <img src={`${base}/qrcode.png`} alt="QR Code" width="150" height="150" class="rounded"/>
+            <p class="">Mon portfolio</p>
+          </div>
+          
+          <section class="mb-3">
+            <h4 class="my-0"><strong>CONTACT</strong></h4>
+            <p class="my-0">{contact.numero}</p>
+            <p class="my-0">{contact.mail}</p>
+            <p class="my-0">{contact.adresse}</p>
+            <p class="my-0">{contact.permis}</p>
+          </section>
+
+          <section class="pt-2 pb-1">
+            <h4 class="my-0"><strong>COMPETENCES</strong></h4>
+            <ul>
+              <li class="my-0">Programmation :</li>
+              <ul>
+                {competences.programmation.slice(0,2).map((item: {categorie : string, langages : string[]}) => (
+                <li class="my-0 lh-sm">{item.langages[0]}  {etoiles[item.categorie]}</li>
+                <li class="my-0 lh-sm">{item.langages[1]}  {etoiles[item.categorie]}</li>
+                <li class="my-0 lh-sm">{item.langages[2]}  {etoiles[item.categorie]}</li>
+                ))}
+              </ul>
+              {qualites.map((item: string) => (
+              <li class="my-0">{item}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section class="pt-2 pb-1">
+            <h4 class="my-0"><strong>LANGUES</strong></h4>
+            <ul>
+              {langues.map((item: {langue : string, infos : string[]}) => (
+              <div class="mt-1">
+                
+                <li class="fw-bold"> {item.langue}</li>
+                <ul class="">
+                {item.infos.map((description: string) => (
+                <li class="my-0">{description}</li>
+                ))}
+              </ul>
+              </div>
+              ))}
+            </ul>
+          </section>
+
+          <section class="pt-2 pb-1">
+            <h4 class=" my-0"><strong>LOISIRS</strong></h4>
+            <ul>
+              {loisirs.map((item: {activite: string}) => (
+              <li class="my-0">{item.activite}</li>
+              ))}
+            </ul>
+          </section>
+
+
+			  </div>
+
+			  <div class="col-7 p-5">
+
+          <h1 class="bg-white mt-4 text-center"><strong>Cédric</strong> Caloin</h1>
+          <h5 class="bg-white mt-2 mb-4 py-2 text-center">{sousTitre}</h5>
+          <!--<p class="bg-white">Recherche Stage de 3 mois et Alternance de 3 ans en cybersécurité</p> -->
+          
+          <section class="pt-2 pb-3">
+            <h4 class="my-0"><strong>FORMATION</strong></h4>
+            {parcours.map((item: {titre : string, ecole : string, annees : string, infos : string[]}) => (
+            <div class="mt-1">
+              <svg width="20" height="10" viewBox="0 0 20 10" class="">
+                <circle cx="12.7" cy="5" r="4" stroke="#000" stroke-width="1.5" fill="white" />
+              </svg>
+              <span class="fw-bold"> {item.titre}</span>
+              <p class="my-0">{item.ecole}</p>
+              <ul class="ms-3">
+                {item.infos.slice(0,1).map((description: string) => (
+                <li class="my-0">{description}</li>
+                ))}
+              </ul>
+            </div>
+            ))}
+          </section>
+
+          <section class="mb-3">
+            <h4 class="bg-white my-0"><strong>EXPÉRIENCES PROFESIONNELLES</strong></h4>
+            {experiences.slice(0,4).map((item: {titre : string, date : string, infos : string[]}) => (
+            <div class="mt-1">
+              <svg width="20" height="10" viewBox="0 0 20 10" class="bg-white">
+                <circle cx="12.7" cy="5" r="4" stroke="#000" stroke-width="1.5" fill="white" />
+              </svg>
+              <span class="bg-white fw-bold"> {item.titre}</span>
+              <p class="bg-white ms-4 my-0">{item.date}</p>
+              <ul class="bg-white ms-3">
+              {item.infos.map((description: string) => (
+              <li class="my-0">{description}</li>
+              ))}
+            </ul>
+            </div>
+            ))}
+          </section>
+
+			  </div>
+		  </div>
+
+
+    </main>
+  </div>
+
+
+</Base>
